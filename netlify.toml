@@ -9,4 +9,4 @@
   NODE_VERSION = "24"
   # Address of the backend API on Render. Not a secret: it is built into the
   # JavaScript that every visitor downloads.
-  VITE_API_BASE_URL = "RENDER_URL_GOES_HERE/api"
+  VITE_API_BASE_URL = "https://it-asset-inventory-api.onrender.com/api"
