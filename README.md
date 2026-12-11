@@ -73,10 +73,23 @@ Built with **React**, **Node.js/Express** and **MongoDB**. It is inspired by my 
 
 ## Screenshots
 
-> Replace these placeholders with real screenshots saved in `docs/screenshots/`.
+**Dashboard**
 
-| Dashboard | Assets |
+![Dashboard](docs/screenshots/dashboard.png)
+
+| Assets | Asset details |
 |---|---|
+| ![Assets](docs/screenshots/assets.png) | ![Asset details](docs/screenshots/asset-details.png) |
+
+| Employees | Reports |
+|---|---|
+| ![Employees](docs/screenshots/employees.png) | ![Reports](docs/screenshots/reports.png) |
+
+| Login |
+|---|
+| ![Login](docs/screenshots/login.png) |
+
+---|---|
 | ![Dashboard](docs/screenshots/dashboard.png) | ![Assets](docs/screenshots/assets.png) |
 
 | Excel import | Asset details | Reports |
