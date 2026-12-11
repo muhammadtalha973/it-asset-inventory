@@ -22,7 +22,7 @@ const app = express();
 // CORS_ORIGIN can hold several URLs separated by commas.
 const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:5173')
   .split(',')
-  .map((o) => o.trim())
+  .map((o) => o.trim().replace(/\/+$/, '')) // ignore a trailing slash
   .filter(Boolean);
 app.use(cors({ origin: allowedOrigins }));
 

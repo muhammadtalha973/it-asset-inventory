@@ -1,0 +1,32 @@
+# Render Blueprint: describes the backend web service so Render can set it up
+# for you (Render dashboard -> New -> Blueprint -> pick this repository).
+# Values marked "sync: false" are secrets: Render asks you for them and they
+# are never stored in Git.
+services:
+  - type: web
+    name: it-asset-inventory-api
+    runtime: node
+    plan: free
+    region: singapore           # closest Render region to Pakistan
+    rootDir: backend
+    buildCommand: npm ci --omit=dev   # skip test tools (in-memory MongoDB etc.)
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true            # redeploy on every push to main
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: MONGODB_URI        # your Atlas connection string (database: it_inventory)
+        sync: false
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD     # choose a strong password for the live site
+        sync: false
+      - key: JWT_SECRET         # Render generates a long random value
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 8h
+      - key: TZ
+        value: Asia/Karachi
+      - key: CORS_ORIGIN        # your Netlify URL, e.g. https://it-asset-inventory.netlify.app
+        sync: false
